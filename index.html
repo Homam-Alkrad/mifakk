@@ -1,178 +1,90 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مفكّ | سباكة وكهرباء وتكييف ونجارة لبيتك</title>
-<meta name="description" content="اضغط على العطل في البيت ونرسل لك الفني المناسب. سباكة وكهرباء وتكييف ونجارة في عمّان وإربد، والسعر معروف قبل الزيارة.">
-<meta name="theme-color" content="#FFD43B">
-<meta property="og:title" content="مفكّ | شو خربان عندك؟"><meta property="og:description" content="موقع خدمات صيانة منزلية مع نظام تتبع للإعلانات. عمل تجريبي من همام الكراد."><meta property="og:image" content="https://homam-alkrad.github.io/mifakk/cover.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<title>مفكّ | صيانة منزلية بموعد محدد وسعر معلن</title>
+<meta name="description" content="سباكة وكهرباء وتكييف ونجارة في عمّان وإربد والزرقاء والسلط. رسوم الكشف معلنة، والموعد مؤكد قبل الزيارة.">
+<meta name="theme-color" content="#0B4650">
+<meta property="og:title" content="مفكّ | صيانة منزلية بموعد محدد وسعر معلن"><meta property="og:description" content="موقع خدمات صيانة منزلية مع نظام تتبع للإعلانات. عمل تجريبي من همام الكراد."><meta property="og:image" content="https://homam-alkrad.github.io/mifakk/cover.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://homam-alkrad.github.io/mifakk/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"مفكّ","url":"https://homam-alkrad.github.io/mifakk/","inLanguage":["ar","en"],"description":"موقع تجريبي لخدمات الصيانة المنزلية مع تتبع للإعلانات","author":{"@type":"Person","name":"Homam Alkrad","url":"https://homam-alkrad.github.io"}}</script>
-<link rel="icon" href="icon.svg"><link rel="preload" href="fonts/rubik-ar.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"></head>
+<link rel="icon" href="icon.svg?v=2"><link rel="preload" href="fonts/plex-ar-600.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=2"></head>
 <body>
-<a class="skip" href="#book" data-en="Skip to booking">إلى طلب الفني</a>
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="#home"><img src="icon.svg" width="38" height="38" alt=""><span data-en="Mifakk">مفكّ</span></a>
-    <nav><a href="#prices" data-en="Prices">الأسعار</a><a href="#how" data-en="How it works">كيف نشتغل</a><a href="#faq" data-en="Questions">أسئلة</a></nav>
-    <button type="button" class="lang" data-lang data-en="عربي">English</button>
-    <a class="btn small" href="#book" data-en="Book a technician">اطلب فني</a>
-  </div>
-  <div class="tape" aria-hidden="true"><i></i></div>
-</header>
-
+<a class="skip" href="#book" data-en="Skip to booking">الانتقال إلى الحجز</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home"><img src="icon.svg?v=2" width="36" height="36" alt=""><span data-en="Mifakk">مفكّ</span></a>
+  <nav><a href="#prices" data-en="Services and fees">الخدمات والرسوم</a><a href="#how" data-en="The visit">مراحل الزيارة</a><a href="#terms" data-en="Terms">الشروط</a></nav>
+  <a class="tel" href="tel:+962791089960" data-track="call_click" data-place="header" dir="ltr">079 108 9960</a>
+  <button type="button" class="lang" data-lang data-en="العربية">English</button>
+  <a class="btn" href="#book" data-en="Book a visit">احجز زيارة</a>
+</div></header>
 <main id="home">
-<section class="hero"><div class="wrap">
+<section class="hero">
   <div class="say">
-    <h1 id="h1">شو خربان عندك؟</h1>
-    <p id="sub">اضغط على العطل في البيت، ونرسل لك الفني المناسب بسعر تعرفه قبل الزيارة.</p>
-    <div class="ticket" id="ticket" aria-live="polite">
-      <p class="hint" id="hint" data-en="Four things are broken in this house. Tap one to fix it.">في البيت أربعة أعطال. اضغط على واحد لتصلحه.</p>
-      <div id="picked" hidden>
-        <h2 id="pname"></h2><p id="pdesc"></p>
-        <p class="price"><b id="pprice"></b><span id="pnote"></span></p>
-        <a class="btn" href="#book" id="pgo"></a>
-      </div>
-    </div>
-    <a class="plain" id="heroWa" data-track="whatsapp_click" data-place="hero" target="_blank" rel="noopener" data-en="Or message us on WhatsApp">أو راسلنا مباشرة على واتساب</a>
+    <h1 id="h1">صيانة منزلية بموعد محدد وسعر معلن</h1>
+    <p id="sub"></p>
+    <div class="pick" id="pick" role="group" aria-label="اختر الخدمة" data-en-aria="Choose a service"></div>
+    <div class="cta"><a class="btn big" href="#book" data-en="Book a visit">احجز زيارة</a><a class="txt" id="heroWa" data-track="whatsapp_click" data-place="hero" target="_blank" rel="noopener" data-en="Ask on WhatsApp">استفسر عبر واتساب</a></div>
   </div>
-
-  <svg class="house" viewBox="0 0 720 716" role="group" aria-label="بيت فيه أربعة أعطال" data-en-aria="A house with four things broken">
-    <defs>
-      <pattern id="tile" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#2CC4B0"/><path d="M0 0H30V30" fill="none" stroke="#7BE3D5" stroke-width="2"/></pattern>
-      <pattern id="stone" width="80" height="44" patternUnits="userSpaceOnUse"><rect width="80" height="44" fill="#fff"/><path d="M0 0H80M0 22H80M22 0V22M62 22V44" stroke="#D9DDF2" stroke-width="2.5"/></pattern>
-      <pattern id="strip" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#FF9DBB"/><rect width="12" height="36" fill="#FFB1C9"/></pattern>
-      <clipPath id="r1"><rect x="84" y="176" width="268" height="214" rx="6"/></clipPath><clipPath id="r2"><rect x="368" y="176" width="268" height="214" rx="6"/></clipPath>
-      <clipPath id="r3"><rect x="84" y="410" width="268" height="230" rx="6"/></clipPath><clipPath id="r4"><rect x="368" y="410" width="268" height="230" rx="6"/></clipPath>
-    </defs>
-    <!-- السطح: خزان ماء وسخان شمسي -->
-    <g stroke="#1C1A3A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M118 146V96M206 146V96" fill="none"/><rect x="104" y="42" width="116" height="60" rx="12" fill="#fff"/><path d="M104 62H220M104 82H220" fill="none" stroke-width="3"/><rect x="146" y="32" width="32" height="12" rx="4" fill="#2457E6"/>
-      <path d="M430 146L500 66H596L560 146Z" fill="#2457E6"/><path d="M453 120H572M476 93H584M462 146L530 66M496 146L564 66M528 146L590 76" stroke="#9DB9FF" stroke-width="3" fill="none"/><rect x="486" y="48" width="122" height="24" rx="12" fill="#FF8236"/>
-      <path d="M330 146V112" fill="none"/><path d="M302 84a34 34 0 0 0 52 32Z" fill="#fff"/><path d="M328 100l22-22" fill="none"/><circle cx="352" cy="76" r="4" fill="#FF8236"/>
-    </g>
-    <!-- القطة -->
-    <g class="cat" fill="#1C1A3A"><path d="M262 146c-4-26 6-38 20-38s24 14 20 38z"/><path d="M264 112l-3-24 13 10h14l13-10-3 24a17 17 0 0 1-34 0z"/><path d="M300 142c18 2 22-10 16-22" fill="none" stroke="#1C1A3A" stroke-width="7" stroke-linecap="round"/><g class="eyes" fill="#FFD43B"><circle cx="275" cy="110" r="3.4"/><circle cx="288" cy="110" r="3.4"/></g></g>
-    <rect x="44" y="146" width="632" height="526" rx="10" fill="url(#stone)" stroke="#1C1A3A" stroke-width="6"/><rect x="30" y="140" width="660" height="22" rx="7" fill="#fff" stroke="#1C1A3A" stroke-width="6"/>
-    <path d="M10 672H710" stroke="#1C1A3A" stroke-width="8" stroke-linecap="round"/>
-    <path d="M20 668c-6-34 4-58 12-66 8 10 18 34 10 66zM690 668c-10-40-2-74 8-86 8 14 16 48 6 86z" fill="#1FA08F"/>
-
-    <!-- الحمام: سباكة -->
-    <g class="room" data-s="plumbing" role="button" tabindex="0" aria-label="الحنفية تنقّط" data-en-aria="Leaking tap" clip-path="url(#r1)">
-      <rect x="84" y="176" width="268" height="214" fill="url(#tile)"/><rect x="84" y="362" width="268" height="28" fill="#fff"/><path d="M84 362H352" stroke="#1C1A3A" stroke-width="4"/>
-      <g stroke="#1C1A3A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-        <rect x="112" y="194" width="76" height="70" rx="38" fill="#DDF8FF"/><path d="M130 236l26-28M144 246l24-26" stroke="#fff" stroke-width="5"/>
-        <path d="M144 300V282q0-12 14-12h6v14" fill="none" stroke-width="9"/><path d="M144 300V282q0-12 14-12h6v14" fill="none" stroke="#C9D2F0" stroke-width="3"/>
-        <path d="M100 300H204L194 326H110Z" fill="#fff"/><path d="M140 326v14q0 10 12 10t12-10v0" fill="none"/><path d="M104 326V362M200 326V362" />
-        <path d="M236 326H346V350q0 14-14 14H250q-14 0-14-14Z" fill="#fff"/><path d="M228 326H352" stroke-width="7"/><path d="M322 326V234q0-16-18-16h-8" fill="none"/><path d="M282 218h26l4 12h-34z" fill="#FFD43B"/>
-        <path d="M218 214h40M218 214v-0" stroke-width="5"/><rect x="222" y="192" width="12" height="20" rx="3" fill="#FF9DBB"/><rect x="238" y="186" width="14" height="26" rx="3" fill="#FF8236"/>
-      </g>
-      <ellipse class="bad" cx="166" cy="372" rx="46" ry="8" fill="#6FD0FF"/><g class="bad drip" fill="#6FD0FF" stroke="#1C1A3A" stroke-width="2.5"><path d="M164 286q8 11 0 15q-8-4 0-15z"/><path d="M164 286q8 11 0 15q-8-4 0-15z"/></g>
-      <g class="ok" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M206 282v14M199 289h14M258 296v10M253 301h10"/></g>
-      <rect class="shade" x="84" y="176" width="268" height="214"/>
-    </g>
-    <!-- غرفة النوم: تكييف -->
-    <g class="room" data-s="ac" role="button" tabindex="0" aria-label="المكيف لا يبرّد" data-en-aria="AC not cooling" clip-path="url(#r2)">
-      <rect x="368" y="176" width="268" height="214" fill="url(#strip)"/><rect x="368" y="362" width="268" height="28" fill="#B5542B"/><path d="M368 362H636" stroke="#1C1A3A" stroke-width="4"/>
-      <g stroke="#1C1A3A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-        <rect x="546" y="200" width="70" height="78" rx="6" fill="#28306E"/><circle cx="592" cy="222" r="9" fill="#FFD43B"/><path d="M581 200V278M546 240H616" stroke="#fff"/><path d="M546 200V278M581 200" fill="none"/>
-        <rect x="392" y="196" width="116" height="38" rx="9" fill="#fff"/><path d="M402 222H498" /><circle class="led" cx="494" cy="208" r="3.5" stroke="none"/>
-        <path d="M392 362V312q0-8 8-8h6v32H604v26" fill="#fff"/><path d="M410 336q0-18 18-18h26q16 0 16 18z" fill="#DDE4FF"/><path d="M462 336q2-22 26-22H592q14 0 14 22v14H462z" fill="#2457E6"/><path d="M486 316v32" stroke="#9DB9FF"/>
-        <path d="M618 362V326M606 326h24l-6-22h-12z" fill="#FFD43B"/>
-      </g>
-      <g class="bad heat" fill="none" stroke="#E8321E" stroke-width="6" stroke-linecap="round"><path d="M418 246q-9 9 0 18t0 18"/><path d="M450 246q-9 9 0 18t0 18"/><path d="M482 246q-9 9 0 18t0 18"/></g>
-      <g class="ok cool" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M412 246q-4 22-18 36"/><path d="M450 246v40"/><path d="M488 246q4 22 18 36"/></g>
-      <rect class="shade" x="368" y="176" width="268" height="214"/>
-    </g>
-    <!-- الصالة: كهرباء -->
-    <g class="room" data-s="electric" role="button" tabindex="0" aria-label="الضو يرفّ" data-en-aria="Flickering light" clip-path="url(#r3)">
-      <rect x="84" y="410" width="268" height="230" fill="#4C86FF"/><rect x="84" y="612" width="268" height="28" fill="#D98B4A"/><path d="M84 612H352" stroke="#1C1A3A" stroke-width="4"/>
-      <path class="glow" d="M204 476L128 612H308L232 476Z" fill="#FFF3B0"/>
-      <g stroke="#1C1A3A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M218 410V450" fill="none"/><path d="M186 480q4-32 32-32t32 32z" fill="#FF8236"/><circle class="bulb" cx="218" cy="484" r="10"/>
-        <rect x="104" y="436" width="60" height="46" rx="4" fill="#fff"/><path d="M106 476l18-20 14 14 8-8 16 16" fill="#2CC4B0"/>
-        <path d="M112 612V566q0-14 14-14t14 14v16h84V566q0-14 14-14t14 14v46z" fill="#FFD43B"/><path d="M140 566q0-24 18-24h48q18 0 18 24" fill="#FFE27A"/><path d="M182 544V582"/>
-        <path d="M288 612V572h48v40z" fill="#fff"/><path d="M312 572q-20-6-20-30 16 4 20 18 2-22 20-26 2 26-20 38z" fill="#1FA08F"/>
-        <rect x="300" y="500" width="30" height="30" rx="6" fill="#fff"/><path d="M310 511v7M320 511v7"/>
-      </g>
-      <path class="bad spark" d="M290 494l-9-9M286 508h-13M296 486l-2-12" stroke="#FFD43B" stroke-width="6" stroke-linecap="round"/>
-      <rect class="shade" x="84" y="410" width="268" height="230"/>
-    </g>
-    <!-- المدخل: نجارة -->
-    <g class="room" data-s="carpentry" role="button" tabindex="0" aria-label="الباب لا يسكّر" data-en-aria="Door will not close" clip-path="url(#r4)">
-      <rect x="368" y="410" width="268" height="230" fill="#FF8236"/><rect x="368" y="612" width="268" height="28" fill="#fff"/><path d="M368 612H636" stroke="#1C1A3A" stroke-width="4"/>
-      <g stroke="#1C1A3A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-        <rect x="388" y="444" width="104" height="168" fill="#28306E"/>
-        <g class="door"><rect x="394" y="450" width="92" height="162" rx="3" fill="#C06A35"/><rect x="408" y="466" width="64" height="52" rx="3" fill="#D98B4A"/><rect x="408" y="534" width="64" height="60" rx="3" fill="#D98B4A"/><circle cx="474" cy="526" r="5" fill="#FFD43B"/></g>
-        <path d="M520 462H620" stroke-width="7"/><path d="M536 462v12M566 462v12M598 462v12"/><path d="M552 476q14-12 28 0l6 58h-40z" fill="#2CC4B0"/><path d="M598 474q14 4 12 20h-24q-2-16 12-20z" fill="#FFD43B"/>
-        <path d="M530 612V580h90v32M530 580h90" fill="#fff"/><path d="M544 580q0-14 12-14h14v14zM580 580q0-14 12-14h14v14z" fill="#FF9DBB"/>
-      </g>
-      <rect class="shade" x="368" y="410" width="268" height="230"/>
-    </g>
-    <path d="M84 400H636M360 176V640" stroke="#1C1A3A" stroke-width="7"/><g fill="none" stroke="#1C1A3A" stroke-width="6"><rect x="84" y="176" width="268" height="214" rx="6"/><rect x="368" y="176" width="268" height="214" rx="6"/><rect x="84" y="410" width="268" height="230" rx="6"/><rect x="368" y="410" width="268" height="230" rx="6"/></g>
-    <!-- لافتات الأعطال -->
-    <g class="tags" aria-hidden="true">
-      <g data-s="plumbing" transform="translate(218 358)"><rect x="-92" y="-24" width="184" height="48" rx="24"/><text y="9" data-en="Leaking tap">الحنفية تنقّط</text></g>
-      <g data-s="ac" transform="translate(502 358)"><rect x="-100" y="-24" width="200" height="48" rx="24"/><text y="9" data-en="AC not cooling">المكيف ما يبرّد</text></g>
-      <g data-s="electric" transform="translate(218 604)"><rect x="-78" y="-24" width="156" height="48" rx="24"/><text y="9" data-en="Flickering">الضو يرفّ</text></g>
-      <g data-s="carpentry" transform="translate(502 604)"><rect x="-96" y="-24" width="192" height="48" rx="24"/><text y="9" data-en="Stuck door">الباب ما يسكّر</text></g>
-    </g>
-  </svg>
-</div></section>
+  <figure class="sheet"><!--plan--><svg class="plan" viewBox="14 0 792 650" role="img" aria-label="مخطط شقة يبيّن الأنظمة المشمولة بالخدمة" data-en-aria="Apartment plan showing the systems covered"><g class="wall"><path d="M60 60H110M170 60H300M400 60H520M650 60H740V130M740 230V380M740 500V620H610M480 620H330M190 620H60V440M60 370V60"/><path d="M240 60V170M240 220V250M60 250H80M130 250H330M390 250H460M460 60V250M460 250V262M460 312H740M460 312V360M460 415V620"/><path d="M60 312H150M150 312V312"/></g><g class="win"><path d="M110 55H170V65H110ZM110 60H170"/><path d="M300 55H400V65H300ZM300 60H400"/><path d="M520 55H650V65H520ZM520 60H650"/><path d="M480 615H610V625H480ZM480 620H610"/><path d="M190 615H330V625H190ZM190 620H330"/><path d="M735 130H745V230H735ZM740 130V230"/><path d="M735 380H745V500H735ZM740 380V500"/></g><g class="furn"><path d="M500 95H620V205H500ZM500 135H620M510 102h45v24h-45zM565 102h45v24h-45z"/><path d="M480 98h16v20h-16zM624 98h16v20h-16z"/><path d="M530 470H650V590H530ZM530 550H650M540 558h45v24h-45zM595 558h45v24h-45z"/><path d="M508 562h16v20h-16zM656 562h16v20h-16z"/><path d="M100 520V590H290V520H262V562H128V520Z"/><path d="M150 470H240V505H150Z"/><path d="M330 400H410V480H330Z"/><path d="M345 384h20v12h-20zM376 384h20v12h-20zM345 484h20v12h-20zM376 484h20v12h-20z"/></g><g class="rt"><text x="150" y="160" data-en="Bath">حمّام</text><text x="350" y="170" data-en="Kitchen">مطبخ</text><text x="600" y="262" data-en="Bedroom">غرفة نوم</text><text x="600" y="430" data-en="Bedroom">غرفة نوم</text><text x="290" y="455" data-en="Living">معيشة</text><text x="330" y="303" data-en="Entrance">مدخل</text></g><g class="dim"><path d="M60 26H240M56 30l8 -8M236 30l8 -8"/><text x="150" y="18">2.40</text><path d="M240 26H460M236 30l8 -8M456 30l8 -8"/><text x="350" y="18">2.90</text><path d="M460 26H740M456 30l8 -8M736 30l8 -8"/><text x="600" y="18">3.70</text><path d="M774 60V312M770 64l8 -8M770 316l8 -8"/><text transform="translate(792 186) rotate(90)">3.35</text><path d="M774 312V620M770 316l8 -8M770 624l8 -8"/><text transform="translate(792 466) rotate(90)">4.10</text></g><g class="sys" data-s="plumbing"><g class="run"><path pathLength="1" d="M76 236V84H200"/><path pathLength="1" d="M76 180H100"/><path pathLength="1" d="M76 112H92"/><path pathLength="1" d="M200 84H262V84H430V120"/><path pathLength="1" d="M270 84V104M340 84V96"/></g><g class="mk"><path d="M176 76h44v34h-44z"/><ellipse cx="198" cy="94" rx="12" ry="8"/><path d="M84 92h52v44H84zM84 92l52 44M136 92l-52 44"/><path d="M84 168h16v26H84z"/><ellipse cx="114" cy="181" rx="15" ry="11"/><path d="M318 74h56v32h-56z"/><path d="M324 80h20v20h-20zM348 80h20v20h-20z"/><path d="M256 74h36v36h-36z"/><circle cx="274" cy="92" r="12"/><path d="M414 104h32v56h-32z"/><circle cx="76" cy="236" r="8"/></g></g><g class="sys" data-s="electric"><g class="run"><path pathLength="1" d="M70 340H96V281H260V205H150"/><path pathLength="1" d="M260 281H350V215"/><path pathLength="1" d="M350 281H440V281H560V235"/><path pathLength="1" d="M440 281V400H560"/><path pathLength="1" d="M215 281V450"/><path pathLength="1" d="M500 312V330M690 312V330"/></g><g class="mk"><path class="fill" d="M54 322h16v36H54z"/><g transform="translate(150 205)"><circle r="11"/><path d="M-7.8 -7.8L7.8 7.8M7.8 -7.8L-7.8 7.8"/></g><g transform="translate(350 215)"><circle r="11"/><path d="M-7.8 -7.8L7.8 7.8M7.8 -7.8L-7.8 7.8"/></g><g transform="translate(560 235)"><circle r="11"/><path d="M-7.8 -7.8L7.8 7.8M7.8 -7.8L-7.8 7.8"/></g><g transform="translate(560 400)"><circle r="11"/><path d="M-7.8 -7.8L7.8 7.8M7.8 -7.8L-7.8 7.8"/></g><g transform="translate(215 450)"><circle r="11"/><path d="M-7.8 -7.8L7.8 7.8M7.8 -7.8L-7.8 7.8"/></g><g transform="translate(260 281)"><circle r="11"/><path d="M-7.8 -7.8L7.8 7.8M7.8 -7.8L-7.8 7.8"/></g><circle cx="500" cy="332" r="5"/><circle cx="690" cy="332" r="5"/></g></g><g class="sys" data-s="ac"><g class="run"><path pathLength="1" d="M700 76V44H756V160"/><path pathLength="1" d="M730 340H756V200"/><path pathLength="1" d="M84 330H40V200H40V160"/></g><g class="mk"><path class="fill" d="M660 66h70v14h-70z"/><path class="fill" d="M722 322h12v56h-12z"/><path class="fill" d="M66 322h12v80H66z"/><path d="M748 156h26v48h-26z"/><circle cx="761" cy="180" r="9"/><path d="M28 156h26v48H28z"/><circle cx="41" cy="180" r="9"/><path class="air" d="M672 90q-6 16 0 34M695 90v38M718 90q6 16 0 34M710 332q-16 -4 -34 0M706 350h-36M710 368q-16 4 -34 0M88 336q16 -4 34 0M88 362h38M88 388q16 4 34 0"/></g></g><g class="sys" data-s="carpentry"><g class="run"></g><g class="mk"><path d="M80 250V200M80 200A50 50 0 0 1 130 250"/><path d="M330 250V190M330 190A60 60 0 0 1 390 250"/><path d="M240 170H290M290 170A50 50 0 0 1 240 220"/><path d="M460 262H510M510 262A50 50 0 0 1 460 312"/><path d="M460 360H515M515 360A55 55 0 0 1 460 415"/><path d="M60 370H130M130 370A70 70 0 0 1 60 440"/><path class="fill" d="M476 222h64v22h-64zM476 320h100v22H476zM246 226h70v18h-70z"/></g></g></svg><!--/plan--><figcaption><b id="capn"></b><span id="caps"></span></figcaption></figure>
+</section>
 
 <section class="prices" id="prices"><div class="wrap">
-  <h2 data-en="You know the price before the visit">السعر معروف قبل الزيارة</h2>
-  <p class="lead" data-en="The visit fee is taken off the bill if you go ahead with the repair. Parts are charged at the shop price.">أجرة الكشف تُخصم من الفاتورة إذا كمّلت التصليح، والقطع بسعر المحل.</p>
-  <ul id="list"></ul>
+  <h2 data-en="Services and inspection fees">الخدمات ورسوم الكشف</h2>
+  <p class="lead" data-en="The inspection fee is deducted from the invoice when you approve the repair.">تُخصم رسوم الكشف من الفاتورة عند الموافقة على الإصلاح.</p>
+  <table id="list"></table>
 </div></section>
 
 <section class="how" id="how"><div class="wrap">
-  <h2 data-en="From the tap to the fix">من الضغطة إلى التصليح</h2>
+  <h2 data-en="How the visit works">مراحل الزيارة</h2>
   <ol>
-    <li><h3 data-en="Send the problem">ابعث العطل</h3><p data-en="Fill in five fields and the request opens in WhatsApp, ready to send.">عبّي خمس خانات، والطلب يفتح جاهزًا في واتساب.</p></li>
-    <li><h3 data-en="Agree on a time">نتفق على الموعد</h3><p data-en="We confirm the technician's name, the time and the visit fee.">نؤكد لك اسم الفني والساعة وأجرة الكشف.</p></li>
-    <li><h3 data-en="Pay after it works">ادفع بعد ما يشتغل</h3><p data-en="You try it yourself first. Cash or transfer.">جرّبه بنفسك أولًا، وبعدها ادفع كاش أو تحويل.</p></li>
+    <li><h3 data-en="Request">الطلب</h3><p data-en="Fill in the form. Your request opens in WhatsApp with every detail written, ready to send.">تملأ النموذج، فيفتح طلبك في واتساب بكل تفاصيله جاهزًا للإرسال.</p></li>
+    <li><h3 data-en="Confirmation">التأكيد</h3><p data-en="You receive the technician's name, the arrival time and the inspection fee.">يصلك اسم الفني وساعة الوصول ورسوم الكشف.</p></li>
+    <li><h3 data-en="Inspection">الكشف</h3><p data-en="The technician finds the cause and gives you a written price. Work starts after you approve.">يحدد الفني السبب ويقدّم سعرًا مكتوبًا، ولا يبدأ العمل قبل موافقتك.</p></li>
+    <li><h3 data-en="Handover">التسليم</h3><p data-en="You check the repair yourself, then pay in cash or by transfer.">تتحقق من الإصلاح بنفسك، ثم تدفع نقدًا أو بالتحويل.</p></li>
   </ol>
 </div></section>
 
-<section class="book" id="book"><div class="wrap">
-  <div><h2 data-en="Book a technician">اطلب فني</h2><p class="lead" data-en="The request opens in WhatsApp with everything filled in. You press send.">الطلب يفتح في واتساب وكل التفاصيل مكتوبة، وأنت تضغط إرسال.</p>
-  <a class="btn line" href="tel:+962791089960" data-track="call_click" data-place="book" data-en="Call instead">اتصل بدل الكتابة</a></div>
-  <form id="form" novalidate>
-    <fieldset><legend data-en="What needs fixing?">شو العطل؟</legend><div class="chips" id="chips"></div></fieldset>
-    <div class="two">
-      <label><span data-en="Area">المنطقة</span><select name="area"><option value="amman" data-en="Amman">عمّان</option><option value="irbid" data-en="Irbid">إربد</option><option value="zarqa" data-en="Zarqa">الزرقاء</option><option value="salt" data-en="Salt">السلط</option></select></label>
-      <label><span data-en="When?">متى؟</span><select name="when"><option value="today" data-en="Today">اليوم</option><option value="tomorrow" data-en="Tomorrow">بكرا</option><option value="week" data-en="This week">هذا الأسبوع</option></select></label>
-      <label><span data-en="Your name">اسمك</span><input name="name" autocomplete="name" required><em role="alert"></em></label>
-      <label><span data-en="Mobile">رقم الموبايل</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="07XXXXXXXX" required><em role="alert"></em></label>
-    </div>
-    <label><span data-en="Anything else? (optional)">تفاصيل أكثر (اختياري)</span><textarea name="note" rows="2" placeholder="مثلًا: تحت المجلى، بدأ من أمس" data-en-ph="For example: under the kitchen sink, since yesterday"></textarea></label>
-    <button class="btn big" data-en="Send the request on WhatsApp">أرسل الطلب على واتساب</button>
-    <p class="done" id="done" role="status" hidden></p>
-  </form>
+<section class="terms" id="terms"><div class="wrap">
+  <h2 data-en="Service terms">شروط الخدمة</h2>
+  <dl>
+    <div><dt data-en="Warranty">الكفالة</dt><dd data-en="Labour is covered for 30 days. If the same fault returns, we fix it at no charge.">أجور العمل مكفولة 30 يومًا. إذا تكرر العطل نفسه نعالجه دون مقابل.</dd></div>
+    <div><dt data-en="Parts">القطع</dt><dd data-en="Charged at the supplier's price, with the receipt attached to your invoice.">تُحسب بسعر المورّد، ويُرفق إيصالها مع الفاتورة.</dd></div>
+    <div><dt data-en="If it can't be repaired">تعذّر الإصلاح</dt><dd data-en="You pay the inspection fee only, and receive a report on what is needed.">تدفع رسوم الكشف فقط، وتستلم تقريرًا بما يلزم.</dd></div>
+    <div><dt data-en="Working hours">أوقات العمل</dt><dd data-en="Saturday to Thursday. Leaks and power cuts are also covered on Fridays.">من السبت إلى الخميس، وتشمل الجمعة التسريبات وانقطاع الكهرباء.</dd></div>
+  </dl>
 </div></section>
 
-<section class="faq" id="faq"><div class="wrap">
-  <h2 data-en="Before you book">قبل ما تطلب</h2>
-  <div>
-    <details><summary data-en="What if the technician can't fix it?">إذا الفني ما قدر يصلحه؟</summary><p data-en="You pay the visit fee only, and he tells you what the job needs.">تدفع أجرة الكشف فقط، ويحكيلك شو يحتاج الشغل.</p></details>
-    <details><summary data-en="Is the repair guaranteed?">في كفالة على التصليح؟</summary><p data-en="Labour is covered for 30 days. If the same fault returns, we come back free.">أجرة اليد مكفولة 30 يومًا. إذا رجع نفس العطل نرجع مجانًا.</p></details>
-    <details><summary data-en="Do you come on Fridays?">تشتغلوا يوم الجمعة؟</summary><p data-en="Yes, for leaks and power cuts. Other work is Saturday to Thursday.">نعم للتسريبات وانقطاع الكهرباء، وباقي الشغل من السبت للخميس.</p></details>
-  </div>
+<section class="book" id="book"><div class="wrap">
+  <form id="form" novalidate>
+    <h2 data-en="Book a visit">حجز زيارة</h2>
+    <fieldset><legend data-en="Service">الخدمة</legend><div class="chips" id="chips"></div></fieldset>
+    <div class="two">
+      <label><span data-en="Area">المنطقة</span><select name="area"><option value="amman" data-en="Amman">عمّان</option><option value="irbid" data-en="Irbid">إربد</option><option value="zarqa" data-en="Zarqa">الزرقاء</option><option value="salt" data-en="Salt">السلط</option></select></label>
+      <label><span data-en="Preferred time">الموعد المفضل</span><select name="when"><option value="today" data-en="Today">اليوم</option><option value="tomorrow" data-en="Tomorrow">غدًا</option><option value="week" data-en="This week">خلال هذا الأسبوع</option></select></label>
+      <label><span data-en="Full name">الاسم</span><input name="name" autocomplete="name" required><em role="alert"></em></label>
+      <label><span data-en="Mobile number">رقم الهاتف</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="07XXXXXXXX" required><em role="alert"></em></label>
+    </div>
+    <label><span data-en="Description (optional)">وصف العطل (اختياري)</span><textarea name="note" rows="3"></textarea></label>
+    <button class="btn big" data-en="Send the request on WhatsApp">إرسال الطلب عبر واتساب</button>
+    <p class="done" id="done" role="status" hidden></p>
+  </form>
+  <aside class="sum" aria-live="polite"><h3 data-en="Your request">ملخص الطلب</h3><dl id="sum"></dl><p data-en="The final repair price is set after inspection and needs your approval.">يُحدد سعر الإصلاح النهائي بعد الكشف وبموافقتك.</p>
+  <a class="txt" href="tel:+962791089960" data-track="call_click" data-place="book" data-en="Book by phone">الحجز بالهاتف</a></aside>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <p><b data-en="Mifakk is a demo brand.">مفكّ علامة تجريبية.</b> <span data-en="The site, the tracking and the results dashboard were designed and built by Homam Alkrad. ">الموقع والتتبع ولوحة النتائج من تصميم وبرمجة همام الكراد.</span> <span data-own data-en="Messages reach him.">الرسائل تصل إليه.</span></p>
-  <p><a href="dashboard.html" data-en="Open the owner's dashboard">افتح لوحة صاحب الشركة</a><a data-own href="https://homam-alkrad.github.io" data-en="Homam's portfolio">أعمال همام</a><a data-own href="https://github.com/Homam-Alkrad/mifakk" data-en="Source code">الكود</a><button type="button" id="recon" data-en="Tracking choice">خيار التتبع</button></p>
+  <p><b data-en="Mifakk is a demo brand.">مفكّ علامة تجارية تجريبية.</b> <span data-en="The site, the tracking and the results dashboard were designed and built by Homam Alkrad. ">الموقع والتتبع ولوحة النتائج من تصميم وبرمجة همام الكراد.</span> <span data-own data-en="Messages reach him.">الرسائل تصل إليه.</span></p>
+  <p><a href="dashboard.html" data-en="Ad results dashboard">لوحة نتائج الإعلانات</a><a data-own href="https://homam-alkrad.github.io" data-en="Developer's work">أعمال المطوّر</a><a data-own href="https://github.com/Homam-Alkrad/mifakk" data-en="Source code">الشيفرة المصدرية</a><button type="button" id="recon" data-en="Tracking settings">إعدادات التتبع</button></p>
 </div></footer>
 
 <div class="dock"><a class="btn" id="dockWa" data-track="whatsapp_click" data-place="dock" target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a><a class="btn line" href="tel:+962791089960" data-track="call_click" data-place="dock" data-en="Call">اتصال</a></div>
 
 <aside class="spy" id="spy" hidden>
-  <button type="button" class="spybtn" id="spybtn" aria-expanded="false" aria-controls="spybox"><i></i><span data-en="What the owner sees">ماذا يرى صاحب الشركة؟</span><b id="spyn">0</b></button>
+  <button type="button" class="spybtn" id="spybtn" aria-expanded="false" aria-controls="spybox"><i></i><span data-en="Tracking log">سجل التتبع</span><b id="spyn">0</b></button>
   <div id="spybox" hidden><p id="spyfrom"></p><ol id="spylog"></ol><a class="btn small" href="dashboard.html?mine=1" data-en="Open the dashboard">افتح اللوحة</a></div>
 </aside>
 
-<div class="ask" id="ask" role="region" aria-label="خيار التتبع" data-en-aria="Tracking choice" hidden><p data-en="May we record which ad brought you here and what you tap? It stays in your browser in this demo.">تسمح نسجّل أي إعلان جابك وشو ضغطت؟ في هذه النسخة التجريبية يبقى التسجيل في متصفحك.</p><div><button type="button" class="btn small" data-c="yes" data-en="Allow">أسمح</button><button type="button" class="btn small line" data-c="no" data-en="No thanks">لا، شكرًا</button></div></div>
+<div class="ask" id="ask" role="region" aria-label="إعدادات التتبع" data-en-aria="Tracking settings" hidden><p data-en="We use tracking to learn which ad brought you here and measure its results. In this demo the data stays in your browser.">نستخدم التتبع لمعرفة الإعلان الذي أوصلك وقياس نتائجه. في هذه النسخة التجريبية تبقى البيانات في متصفحك.</p><div><button type="button" class="btn small" data-c="yes" data-en="Accept">موافق</button><button type="button" class="btn small line" data-c="no" data-en="Decline">رفض</button></div></div>
 
-<script src="config.js"></script><script src="services.js"></script><script src="lang.js"></script><script src="track.js"></script><script src="site.js"></script>
+<script src="config.js?v=2"></script><script src="services.js?v=2"></script><script src="lang.js?v=2"></script><script src="track.js?v=2"></script><script src="site.js?v=2"></script>
 </body></html>
