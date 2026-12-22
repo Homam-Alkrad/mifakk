@@ -1,0 +1,114 @@
+(function () {
+  const $ = s => document.querySelector(s), S = SERVICES, keys = Object.keys(S), DAY = 864e5, t = a => a[L.now === 'ar' ? 0 : 1], T = L.t;
+  const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)) || [] } catch { return [] } };
+  const num = (n, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }), jod = (n, d = 0) => T(num(n, d) + ' د.أ', 'JOD ' + num(n, d));
+  const start = x => new Date(x).setHours(0, 0, 0, 0), today = start(Date.now()), dayAt = i => { const d = new Date(today); d.setDate(d.getDate() - i); return +d };
+  const sum = (a, k) => a.reduce((n, r) => n + (r[k] || 0), 0);
+  let src = /[?&]mine=1/.test(location.search) ? 'mine' : 'demo', days = 30, camp = '';
+
+  /* أرقام تجريبية ثابتة: مولّد بنفس البذرة، كل المجاميع محسوبة من نفس الصفوف */
+  let seed = 41; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, bin = (n, p) => { let c = 0; while (n--) if (rnd() < p) c++; return c };
+  const mix = { plumbing: [14, .32, .13, .64, 25], electric: [9, .30, .09, .6, 28], ac: [11, .38, .1, .58, 42], carpentry: [7, .36, .03, .4, 20] };
+  const demo = { rows: [], leads: [] };
+  for (let i = 29; i >= 0; i--) for (const k of keys) {
+    const [n, cpc, cv, jr, val] = mix[k], clicks = Math.max(1, Math.round(n * (.65 + rnd() * .7))), leads = bin(clicks, cv), begun = Math.min(clicks, leads + bin(clicks - leads, .16)), pick = Math.min(clicks, begun + bin(clicks - begun, .45));
+    let jobs = 0, rev = 0;
+    for (let j = 0; j < leads; j++) { const done = rnd() < jr && i > 0, v = done ? Math.round(val * (.7 + rnd() * .7)) : 0; if (done) { jobs++; rev += v }
+      demo.leads.push({ ref: 'MF-' + (36 ** 5 + Math.floor(rnd() * 35 * 36 ** 5)).toString(36).toUpperCase(), service: k, at: i ? dayAt(i) + (8 + rnd() * 11) * 36e5 : today + rnd() * (Date.now() - today), c: S[k].camp, st: done ? 'done' : i < 2 ? 'new' : 'lost', value: v, gclid: 'demo-' + demo.leads.length }) }
+    demo.rows.push({ day: dayAt(i), c: S[k].camp, clicks, pick, begun, leads, jobs, rev, cost: clicks * cpc * (.85 + rnd() * .3) });
+  }
+  const words = [['سباك قريب مني', 'plumber near me', 'plumbing', .34, .3], ['تصليح تسريب مي', 'water leak repair', 'plumbing', .24, .28], ['كهربائي منازل', 'home electrician', 'electric', .42, .6], ['تنظيف مكيفات', 'AC cleaning', 'ac', .38, .5], ['مكيف مستعمل للبيع', 'used AC for sale', 'ac', .17, 0], ['دورة سباكة', 'plumbing course', 'plumbing', .11, 0], ['غرف نوم خشب', 'wooden bedrooms', 'carpentry', .52, 0]];
+
+  function mine() {
+    const ev = read('mf.events'), leads = read('mf.leads'), m = {}, seen = new Set();
+    const row = (at, c) => m[start(at) + '|' + c] ??= { day: start(at), c, clicks: 0, pick: 0, begun: 0, leads: 0, jobs: 0, rev: 0, cost: null };
+    const once = (e, k) => { const id = k + e.s + e.c + start(e.at); if (!seen.has(id)) { seen.add(id); row(e.at, e.c)[k]++ } };
+    ev.forEach(e => { if (e.name === 'page_view') once(e, 'clicks'); if (/^select_/.test(e.name)) once(e, 'pick'); if (e.name === 'form_start') once(e, 'begun') });
+    leads.forEach(l => { const r = row(l.at, l.c); r.leads++; if (l.st === 'done') { r.jobs++; r.rev += +l.value || 0 } });
+    return { rows: Object.values(m), leads };
+  }
+  const cname = c => { const k = keys.find(k => S[k].camp === c); return k ? t(S[k].cn) : c || T('بدون إعلان', 'No ad') };
+  const icon = { good: '<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#0B7A3E"/><path d="M6 11.5l3.4 3.4L16 8" fill="none" stroke="#fff" stroke-width="2.6"/></svg>', ok: '<svg viewBox="0 0 22 22"><rect width="22" height="22" rx="5" fill="#55537A"/><path d="M6 11h10" stroke="#fff" stroke-width="2.6"/></svg>', bad: '<svg viewBox="0 0 22 22"><path d="M11 0l11 21H0z" fill="#C8281A"/><path d="M11 8v6M11 16v2.4" stroke="#fff" stroke-width="2.6"/></svg>' };
+
+  function draw() {
+    const data = src === 'demo' ? demo : mine(), from = dayAt(days - 1), all = data.rows.filter(r => r.day >= from), camps = [...new Set([...(src === 'demo' ? keys.map(k => S[k].camp) : []), ...all.map(r => r.c)])];
+    if (camp && !camps.includes(camp)) camp = '';
+    const rows = camp ? all.filter(r => r.c === camp) : all, paid = src === 'demo';
+    document.querySelectorAll('[data-src]').forEach(b => b.setAttribute('aria-pressed', b.dataset.src === src));
+    $('#camp').innerHTML = `<option value="">${T('كل الإعلانات', 'All ads')}</option>` + camps.filter(Boolean).map(c => `<option value="${esc(c)}" ${c === camp ? 'selected' : ''}>${esc(cname(c))}</option>`).join('');
+    const tot = Object.fromEntries(['clicks', 'pick', 'begun', 'leads', 'jobs', 'rev', 'cost'].map(k => [k, sum(rows, k)]));
+    const stats = camps.map(c => { const a = all.filter(r => r.c === c), o = { c }; ['clicks', 'leads', 'jobs', 'rev', 'cost'].forEach(k => o[k] = sum(a, k)); o.cpl = o.leads ? o.cost / o.leads : null; return o }).sort((a, b) => paid ? (a.cpl ?? 1e9) - (b.cpl ?? 1e9) : b.leads - a.leads);
+    const lost = stats.filter(s => s.rev < s.cost), best = stats[0];
+
+    // الجواب أولًا
+    if (paid) {
+      $('#say').textContent = T(`كل طلب كلّفك ${jod(tot.cost / tot.leads, 2)}`, `Each request cost you ${jod(tot.cost / tot.leads, 2)}`);
+      if (!tot.leads) $('#say').textContent = T('صرفت بدون أي طلب', 'You spent and got no requests');
+      $('#why').textContent = camp ? T(`هذه أرقام إعلان «${cname(camp)}» فقط.`, `These numbers cover the ad "${cname(camp)}" only.`)
+        : T(`أرخص طلب من إعلان «${cname(best.c)}».`, `The cheapest requests come from "${cname(best.c)}".`) + (lost.length ? T(` وإعلان «${cname(lost.at(-1).c)}» صرف أكثر مما رجّع.`, ` "${cname(lost.at(-1).c)}" spent more than it earned.`) : '');
+    } else {
+      $('#say').textContent = tot.clicks ? T(`وصل ${num(tot.leads)} طلب من ${num(tot.clicks)} زيارة`, `${num(tot.leads)} requests from ${num(tot.clicks)} visits`) : T('ما في زيارات مسجّلة بعد', 'No visits recorded yet');
+      $('#why').textContent = tot.clicks ? T('هذه زياراتك أنت من هذا المتصفح، وتتحدّث وأنت تجرّب الموقع.', 'These are your own visits in this browser. They update while you use the site.') : T('افتح الموقع من أحد روابط الإعلانات تحت، واضغط «أسمح»، وجرّب.', 'Open the site from one of the ad links below, press Allow, and try it.');
+    }
+    const n = paid ? [[T('المصروف', 'Spent'), jod(tot.cost)], [T('الطلبات', 'Requests'), num(tot.leads)], [T('شغل منجز', 'Jobs done'), num(tot.jobs)], [T('الدخل', 'Income'), jod(tot.rev)]] : [[T('الزيارات', 'Visits'), num(tot.clicks)], [T('الطلبات', 'Requests'), num(tot.leads)], [T('شغل منجز', 'Jobs done'), num(tot.jobs)], [T('الدخل', 'Income'), jod(tot.rev)]];
+    $('#nums').innerHTML = n.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+
+    // الإعلانات
+    const max = Math.max(...stats.map(s => s.cpl || 0), .01), H = [T('الإعلان', 'Ad'), T('الزيارات', 'Visits'), T('الطلبات', 'Requests'), ...(paid ? [T('تكلفة الطلب', 'Cost per request'), T('المصروف', 'Spent')] : []), T('الدخل', 'Income'), ...(paid ? [T('القرار', 'Decision')] : [])];
+    const verdict = s => s.rev < s.cost ? ['bad', T('أوقفه أو عدّله', 'Stop or change it')] : s === best ? ['good', T('زِد ميزانيته', 'Raise its budget')] : ['ok', T('خلّيه مثل ما هو', 'Keep as is')];
+    $('#ads').innerHTML = `<thead><tr>${H.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>` + (stats.length ? stats.map(s => { const v = verdict(s), cells = [esc(cname(s.c)), num(s.clicks), num(s.leads), ...(paid ? [`<span class="cpl"><i style="width:${(s.cpl || 0) / max * 130}px"></i>${s.cpl ? jod(s.cpl, 2) : T('لا طلبات', 'No requests')}</span>`, jod(s.cost)] : []), jod(s.rev), ...(paid ? [`<span class="v">${icon[v[0]]}${v[1]}</span>`] : [])]; return '<tr>' + cells.map((c, i) => `<td data-l="${H[i]}" ${/class="(cpl|v)"/.test(c) ? 'class="w"' : ''}>${c}</td>`).join('') + '</tr>' }).join('') : `<tr><td class="none" colspan="${H.length}">${T('ما في بيانات في هذه الفترة.', 'No data in this period.')}</td></tr>`) + '</tbody>';
+
+    chart(rows); funnel(tot);
+
+    // كلمات البحث
+    $('#words').hidden = !paid;
+    if (paid) { const kw = words.map(w => { const a = all.filter(r => r.c === S[w[2]].camp); return { n: t(w), c: S[w[2]].camp, cost: sum(a, 'cost') * w[3], leads: Math.round(sum(a, 'leads') * w[4]) } }).filter(w => !camp || w.c === camp).sort((a, b) => b.leads - a.leads || b.cost - a.cost);
+      $('#kw').innerHTML = `<thead><tr><th scope="col">${T('كلمة البحث', 'Search')}</th><th scope="col">${T('المصروف', 'Spent')}</th><th scope="col">${T('الطلبات', 'Requests')}</th><th scope="col">${T('القرار', 'Decision')}</th></tr></thead><tbody>` + kw.map(w => `<tr><td>${w.n}</td><td>${jod(w.cost)}</td><td>${w.leads}</td><td><span class="v">${w.leads ? icon.good + T('خلّيها', 'Keep') : icon.bad + T('احجبها', 'Block it')}</span></td></tr>`).join('') + '</tbody>' }
+
+    // الطلبات
+    const ls = data.leads.filter(l => l.at >= from && (!camp || l.c === camp)).sort((a, b) => b.at - a.at), st = { new: T('جديد', 'New'), done: T('منجز', 'Done'), lost: T('لم يتم', 'Not done') };
+    $('#leads').innerHTML = ls.length ? `<thead><tr>${[T('الرقم', 'Ref'), T('الخدمة', 'Service'), T('من إعلان', 'From ad'), T('الوقت', 'Time'), T('الحالة', 'Status'), T('السعر', 'Price')].map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>` + ls.slice(0, 8).map(l => `<tr><td><bdi>${esc(l.ref)}</bdi></td><td>${S[l.service] ? t(S[l.service].n) : ''}</td><td>${esc(cname(l.c))}</td><td><bdi>${stamp(l.at).slice(5, 16)}</bdi></td><td>` + (paid ? st[l.st] : `<select data-ref="${esc(l.ref)}" aria-label="${T('الحالة', 'Status')}">${Object.entries(st).map(([k, v]) => `<option value="${k}" ${k === l.st ? 'selected' : ''}>${v}</option>`).join('')}</select>`) + `</td><td>${paid ? (l.value ? jod(l.value) : T('لا يوجد', 'None')) : `<input type="number" min="0" max="99999" value="${+l.value || ''}" data-val="${esc(l.ref)}" aria-label="${T('السعر', 'Price')}">`}</td></tr>`).join('') + '</tbody>' : `<tbody><tr><td class="none">${T('ما في طلبات بعد. جرّب ترسل طلبًا من الموقع.', 'No requests yet. Try sending one from the site.')}</td></tr></tbody>`;
+
+    $('#links').innerHTML = keys.map(k => `<li><a class="btn" target="_blank" href="./?utm_source=google&utm_medium=cpc&utm_campaign=${S[k].camp}&gclid=demo-${k}">${t(S[k].cn)}</a></li>`).join('');
+    $('#foot').textContent = paid ? T('كل الأرقام هنا تجريبية وليست لشركة حقيقية. في مشروعك تأتي من حسابك في إعلانات جوجل.', 'All numbers here are samples, not a real company. In your project they come from your Google Ads account.') : T('زياراتك محفوظة في هذا المتصفح فقط.', 'Your visits are stored in this browser only.');
+  }
+
+  function chart(rows) {
+    const W = Math.max(300, $('#chart').clientWidth), HH = 270, pad = 30, ds = Array.from({ length: days }, (_, i) => dayAt(days - 1 - i)), v = ds.map(d => sum(rows.filter(r => r.day === d), 'leads'));
+    const step = Math.max(1, Math.ceil(Math.max(...v, 1) / 4)), top = step * Math.ceil(Math.max(...v, 4 * (step === 1)) / step), y = n => HH - 28 - n / top * (HH - 44), bw = (W - pad) / days, w = Math.min(24, bw - 2), f = d => new Date(d).toLocaleDateString(L.now === 'ar' ? 'ar-JO-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short' });
+    let s = ''; for (let n = 0; n <= top; n += step) s += `<path d="M${pad} ${y(n)}H${W}" stroke="#D9DDF2" stroke-width="${n ? 1 : 2}"/><text x="${pad - 9}" y="${y(n) + 5}" text-anchor="end">${n}</text>`;
+    ds.forEach((d, i) => { const x = pad + i * bw + (bw - w) / 2, h = y(0) - y(v[i]), r = Math.min(4, w / 2, h); const by = [...new Set(rows.filter(q => q.day === d && q.leads).map(q => q.c))].map(c => `${esc(cname(c))}: ${sum(rows.filter(q => q.day === d && q.c === c), 'leads')}`);
+      s += `<g tabindex="0" role="img" aria-label="${f(d)}: ${v[i]}" data-tip="${esc(`<b>${f(d)}: ${v[i]}</b>` + by.map(b => '<br>' + b).join(''))}">` + (h ? `<path class="m" d="M${x} ${y(0)}v${-(h - r)}q0 ${-r} ${r} ${-r}h${w - 2 * r}q${r} 0 ${r} ${r}v${h - r}z"/>` : '') + `<rect class="hit" x="${pad + i * bw}" y="0" width="${bw}" height="${HH - 28}"/></g>`;
+      const every = days === 7 ? 1 : W < 480 ? 10 : 7; if ((days - 1 - i) % every === 0 && (days > 7 || W > 420 || i % 2 === 0)) s += `<text x="${i === days - 1 ? W : pad + (i + .5) * bw}" y="${HH - 6}" text-anchor="${i === days - 1 ? 'end' : 'middle'}">${f(d)}</text>` });
+    $('#chart').innerHTML = `<svg viewBox="0 0 ${W} ${HH}" role="group" aria-label="${T('الطلبات كل يوم', 'Requests per day')}">${s}</svg>`;
+    $('#daytable').innerHTML = `<thead><tr><th scope="col">${T('اليوم', 'Day')}</th><th scope="col">${T('الطلبات', 'Requests')}</th></tr></thead><tbody>` + ds.map((d, i) => `<tr><td>${f(d)}</td><td>${v[i]}</td></tr>`).reverse().join('') + '</tbody>';
+  }
+  function funnel(o) {
+    const st = [[T('فتح الموقع', 'Opened the site'), o.clicks], [T('اختار العطل', 'Chose a problem'), o.pick], [T('بدأ الطلب', 'Started the request'), o.begun], [T('أرسل الطلب', 'Sent the request'), o.leads], [T('انتهى الشغل', 'Job done'), o.jobs]], m = Math.max(o.clicks, 1);
+    $('#funnel').innerHTML = st.map(([a, b]) => `<li><div><span>${a}</span><b>${num(b)}</b></div><i style="width:${Math.min(100, b / m * 100)}%"></i></li>`).join('');
+    const gone = st.slice(1, 4).map(([a, b], i) => [st[i][0], a, st[i][1] - b]).sort((a, b) => b[2] - a[2])[0];
+    $('#drop').textContent = src === 'demo' && gone[2] > 0 ? T(`أكبر خسارة بين «${gone[0]}» و«${gone[1]}»: ${num(gone[2])} زائر.`, `The biggest loss is between "${gone[0]}" and "${gone[1]}": ${num(gone[2])} visitors.`) : '';
+  }
+
+  const p2 = n => String(n).padStart(2, '0'), stamp = x => { const d = new Date(x); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}` };
+  $('#csv').onclick = () => {
+    const ok = (src === 'demo' ? demo : mine()).leads.filter(l => l.st === 'done' && l.gclid && l.at >= dayAt(days - 1) && (!camp || l.c === camp));
+    if (!ok.length) { $('#csvmsg').textContent = T('ما في شغل منجز جاي من إعلان جوجل بعد. غيّر حالة طلب إلى «منجز» أولًا.', 'No finished job from a Google ad yet. Change a request to Done first.'); return }
+    const o = -new Date().getTimezoneOffset(), z = (o < 0 ? '-' : '+') + p2(Math.abs(o) / 60 | 0) + p2(Math.abs(o) % 60);
+    const csv = [`Parameters:TimeZone=${z}`, 'Google Click ID,Conversion Name,Conversion Time,Conversion Value,Conversion Currency', ...ok.map(l => [String(l.gclid).replace(/[^\w-]/g, ''), 'Job done', stamp(l.at), +l.value || 0, MF_CONFIG.currency].join(','))].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = src === 'demo' ? 'mifakk-sample-conversions.csv' : 'mifakk-conversions.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e3);
+    $('#csvmsg').textContent = T(`نزل الملف وفيه ${ok.length} شغل منجز.`, `Downloaded with ${ok.length} finished jobs.`);
+  };
+  $('#leads').onchange = e => { const id = e.target.dataset.ref || e.target.dataset.val; if (!id) return; const a = read('mf.leads'), l = a.find(x => x.ref === id); if (!l) return; if (e.target.dataset.ref) l.st = e.target.value; else { l.value = Math.max(0, +e.target.value || 0); if (l.value) l.st = 'done' } localStorage.setItem('mf.leads', JSON.stringify(a)); draw() };
+  document.querySelectorAll('[data-src]').forEach(b => b.onclick = () => { src = b.dataset.src; camp = ''; $('#csvmsg').textContent = ''; draw() });
+  $('#days').onchange = e => { days = +e.target.value; draw() }; $('#camp').onchange = e => { camp = e.target.value; draw() };
+  $('#wipe').onclick = () => { ['mf.events', 'mf.leads', 'mf.from', 'mf.consent'].forEach(k => localStorage.removeItem(k)); src = 'mine'; draw(); scrollTo(0, 0) };
+  $('#build').onsubmit = async e => { e.preventDefault(); const f = e.target.elements, [a, m] = f.s.value.split('|'), c = f.c.value.trim().toLowerCase().replace(/[^\w]+/g, '-').replace(/^-|-$/g, ''); if (!c) { $('#copied').textContent = T('اكتب اسم الحملة بأحرف إنجليزية.', 'Type the campaign name in English letters.'); f.c.focus(); return }
+    const u = new URL('./', location.href); u.search = new URLSearchParams({ utm_source: a, utm_medium: m, utm_campaign: c }); $('#out').textContent = u; try { await navigator.clipboard.writeText(u); $('#copied').textContent = T('تم نسخ الرابط.', 'Link copied.') } catch { $('#copied').textContent = T('حدّد الرابط وانسخه.', 'Select the link and copy it.') } };
+  const tip = $('#tip'), show = g => { tip.innerHTML = g.dataset.tip; tip.hidden = false; const r = g.getBoundingClientRect(), w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; tip.style.top = Math.max(8, r.top - tip.offsetHeight + 20) + 'px' };
+  $('#chart').addEventListener('pointerover', e => { const g = e.target.closest('g'); g ? show(g) : tip.hidden = true }); $('#chart').addEventListener('pointerleave', () => tip.hidden = true);
+  $('#chart').addEventListener('focusin', e => { const g = e.target.closest('g'); if (g) show(g) }); $('#chart').addEventListener('focusout', () => tip.hidden = true); addEventListener('scroll', () => tip.hidden = true, { passive: true });
+  addEventListener('storage', e => { if (/^mf\.(events|leads)/.test(e.key || 'mf.events') && src === 'mine') draw() }); addEventListener('lang', draw);
+  let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(draw, 120) });
+})();

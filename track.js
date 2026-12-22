@@ -1,0 +1,76 @@
+/* Mifakk tracking layer: ad attribution, consent, GA4 / Google Ads events, local event log.
+   Names and phone numbers never go to the dataLayer; they stay in the lead record only. */
+(function () {
+  const cfg = window.MF_CONFIG || {}, DAY = 864e5, WINDOW = 90 * DAY, listeners = [];
+  const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} };
+  const id = () => Math.random().toString(36).slice(2, 8).toUpperCase();
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { dataLayer.push(arguments) };
+  const state = v => ({ ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+  gtag('consent', 'default', state('denied'));
+
+  // 1) من أين جاء الزائر؟ آخر إعلان ضغط عليه خلال 90 يومًا
+  const q = new URLSearchParams(location.search), touch = {};
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'ttclid']
+    .forEach(k => { const v = q.get(k); if (v) touch[k] = v.slice(0, 200) });
+  let consent = read('mf.consent', null), from = read('mf.from', null);
+  if (from && Date.now() - from.at > WINDOW) from = null;
+  if (Object.keys(touch).length) from = { ...touch, at: Date.now() };
+  else if (!from && document.referrer && !document.referrer.startsWith(location.origin)) {
+    from = { utm_source: new URL(document.referrer).hostname, utm_medium: 'referral', at: Date.now() };
+  }
+
+  let session = id(), memory = [];
+  try { session = sessionStorage.getItem('mf.s') || session; sessionStorage.setItem('mf.s', session) } catch {}
+
+  // 2) تحميل وسوم جوجل بعد الموافقة فقط
+  let loaded = false;
+  function load() {
+    if (loaded) return; loaded = true;
+    const add = src => { const s = document.createElement('script'); s.async = true; s.src = src; document.head.append(s) };
+    gtag('consent', 'update', state('granted'));
+    if (cfg.gtm) { dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); add('https://www.googletagmanager.com/gtm.js?id=' + cfg.gtm) }
+    else if (cfg.ga4 || cfg.ads) {
+      add('https://www.googletagmanager.com/gtag/js?id=' + (cfg.ga4 || cfg.ads));
+      gtag('js', new Date()); if (cfg.ga4) gtag('config', cfg.ga4); if (cfg.ads) gtag('config', cfg.ads);
+    }
+  }
+
+  // 3) تسجيل الحدث: محليًا للوحة، وإلى جوجل إذا كان الحساب موصولًا
+  function send(e) {
+    if (cfg.gtm || !(cfg.ga4 || cfg.ads)) { dataLayer.push({ event: e.name, ...e.p }); return }
+    if (cfg.ga4) gtag('event', e.name, { ...e.p, send_to: cfg.ga4 });
+    const label = cfg.adsLabels?.[e.name];
+    if (cfg.ads && label) gtag('event', 'conversion', { send_to: cfg.ads + '/' + label, value: e.p.value, currency: e.p.currency, transaction_id: e.p.transaction_id });
+  }
+  const queue = [];
+  function event(name, p = {}) {
+    const e = { id: id(), name, p, at: Date.now(), s: session, c: from?.utm_campaign || '', src: from?.utm_source || '' };
+    memory.push(e);
+    if (consent === 'yes') { write('mf.events', [...read('mf.events', []), e].slice(-800)); send(e) } else if (!consent) queue.push(e);
+    listeners.forEach(f => f(e));
+    return e;
+  }
+  function setConsent(v) {
+    consent = v; write('mf.consent', v);
+    if (v === 'yes') {
+      if (from) write('mf.from', from);
+      write('mf.events', [...read('mf.events', []), ...queue].slice(-800)); load(); queue.forEach(send);
+    } else { try { ['mf.from', 'mf.events'].forEach(k => localStorage.removeItem(k)) } catch {} }
+    queue.length = 0;
+  }
+  if (consent === 'yes') { if (from) write('mf.from', from); load() }
+
+  // 4) طلب جديد: رقم مرجعي واحد يمنع احتساب الطلب مرتين
+  function lead(data) {
+    const ref = 'MF-' + id();
+    if (consent === 'yes') write('mf.leads', [...read('mf.leads', []), { ...data, ref, at: Date.now(), st: 'new', value: 0, c: from?.utm_campaign || '', gclid: from?.gclid || '' }]);
+    if (cfg.endpoint) navigator.sendBeacon(cfg.endpoint, JSON.stringify({ ...data, ref, campaign: consent === 'yes' ? from?.utm_campaign || '' : '', gclid: consent === 'yes' ? from?.gclid || '' : '' }));
+    event('generate_lead', { service: data.service, area: data.area, method: 'whatsapp', value: data.value, currency: cfg.currency, transaction_id: ref });
+    return ref;
+  }
+
+  window.MF = { event, lead, setConsent, read, write, get consent() { return consent }, get from() { return from }, get events() { return memory }, on: f => listeners.push(f) };
+})();
