@@ -6,7 +6,7 @@
   let picked = '';
 
   // عنوان الصفحة يطابق الإعلان الذي جاء منه الزائر
-  const camp = MF.from?.utm_campaign || '', adKey = keys.find(k => S[k].camp === camp);
+  const camp = MF.from?.utm_campaign || '', ad = CAMPAIGNS.find(c => c.c === camp), adKey = ad?.s;
 
   function draw() {
     $('#h1').textContent = adKey ? t(S[adKey].ad) : L.t('صيانة منزلية بموعد محدد وسعر معلن', 'Home maintenance at a set time and a stated price');
@@ -74,7 +74,7 @@
     if (!MF_CONFIG.demo) return;
     $('#spy').hidden = false; const ev = MF.events;
     $('#spyn').textContent = ev.length;
-    const src = adKey ? L.t('إعلان جوجل: ', 'Google ad: ') + t(S[adKey].cn) : MF.from ? (MF.from.utm_campaign || MF.from.utm_source) : L.t('مباشر', 'Direct, no ad');
+    const src = ad ? t(PLATFORMS[ad.src]) + ': ' + t(ad.n) : MF.from ? (MF.from.utm_campaign || MF.from.utm_source) : L.t('مباشر', 'Direct, no ad');
     $('#spyfrom').textContent = L.t('مصدر الزيارة: ', 'Visit source: ') + src;
     $('#spylog').innerHTML = ''; ev.slice(-7).reverse().forEach(e => { const li = document.createElement('li'); li.className = e.name === 'generate_lead' ? 'win' : ''; const x = e.p.service ? ' ' + t(S[e.p.service].n) : e.p.percent_scrolled ? ' ' + e.p.percent_scrolled + '%' : ''; li.innerHTML = `<span>${t(say[e.name] || [e.name, e.name])}${x}</span><time>${new Date(e.at).toLocaleTimeString('en-GB')}</time>`; $('#spylog').append(li) });
   }

@@ -1,21 +1,27 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مفكّ | لوحة نتائج الإعلانات</title><meta name="description" content="تكلفة كل طلب ونتيجة كل إعلان."><meta name="theme-color" content="#0B4650">
-<link rel="icon" href="icon.svg?v=2"><link rel="preload" href="fonts/plex-ar-600.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="dashboard.css?v=2"></head>
+<link rel="icon" href="icon.svg?v=3"><link rel="preload" href="fonts/plex-ar-600.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="dashboard.css?v=3"></head>
 <body class="dash">
 <header><div class="wrap">
-  <a class="logo" href="./"><img src="icon.svg?v=2" width="38" height="38" alt=""><span data-en="Mifakk">مفكّ</span></a>
-  <span class="ttl" data-en="Ad results">نتائج الإعلانات</span><a class="tosite" href="./" data-en="View the site">عرض الموقع</a><button type="button" class="lang" data-lang data-en="العربية">English</button>
+  <a class="logo" href="./"><img src="icon.svg?v=3" width="38" height="38" alt=""><span data-en="Mifakk">مفكّ</span></a>
+  <span class="ttl" data-en="Ad results">نتائج الإعلانات</span><a class="tosite" href="system.html" data-en="About the system">عن النظام</a><a class="tosite" href="./" data-en="View the site">عرض الموقع</a><button type="button" class="lang" data-lang data-en="العربية">English</button>
 </div></header>
 <main>
 <section class="answer"><div class="wrap">
   <div class="bar">
-    <div class="seg" role="group" aria-label="مصدر الأرقام" data-en-aria="Data source"><button type="button" data-src="demo" data-en="Sample data">بيانات تجريبية</button><button type="button" data-src="mine" data-en="My visits">زياراتي</button></div>
+    <div class="seg" role="group" aria-label="مصدر الأرقام" data-en-aria="Data source"><button type="button" data-src="demo" data-en="Sample data">بيانات تجريبية</button><button type="button" data-src="mine" data-en="My visits">زياراتي</button><button type="button" data-src="all" data-en="All visitors" hidden>كل الزوار</button></div>
     <label><span class="vh" data-en="Period">الفترة</span><select id="days"><option value="7" data-en="Last 7 days">آخر 7 أيام</option><option value="30" selected data-en="Last 30 days">آخر 30 يومًا</option></select></label>
     <label><span class="vh" data-en="Ad">الإعلان</span><select id="camp"></select></label>
   </div>
+  <form id="keybox" hidden><label><span data-en="Tracking server key">مفتاح خادم التتبع</span><input name="key" type="password" autocomplete="off" dir="ltr"></label><button class="btn" data-en="Open">فتح</button><p id="keymsg" role="alert"></p></form>
   <h1 id="say"></h1><p id="why"></p>
   <dl id="nums"></dl>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-en="Platform performance">أداء المنصات</h2>
+  <div class="scroll"><table id="plats"></table></div>
 </div></section>
 
 <section><div class="wrap">
@@ -44,7 +50,7 @@
 
 <section class="try"><div class="wrap">
   <h2 data-en="Try the ad path">تجربة مسار الإعلان</h2>
-  <p class="lead" data-en="Each link opens the site as if you clicked that Google ad. The headline changes to match, and what you do shows up under My visits.">يفتح كل رابط الموقع كما لو أن الزائر وصل من ذلك الإعلان في جوجل. يتغير العنوان ليطابق الإعلان، وتظهر خطواتك في «زياراتي».</p>
+  <p class="lead" data-en="Each link opens the site as if you clicked that Google ad. The headline changes to match, and what you do shows up under My visits.">يفتح كل رابط الموقع كما لو أن الزائر وصل من ذلك الإعلان. يتغير العنوان ليطابق الإعلان، وتظهر خطواتك في «زياراتي».</p>
   <ul id="links"></ul>
   <form id="build"><h3 data-en="Create an ad link">إنشاء رابط لإعلان</h3>
     <div class="three"><label><span data-en="Ad platform">منصة الإعلان</span><select name="s"><option value="google|cpc" data-en="Google">جوجل</option><option value="facebook|paid_social" data-en="Facebook">فيسبوك</option><option value="instagram|paid_social" data-en="Instagram">إنستغرام</option><option value="tiktok|paid_social" data-en="TikTok">تيك توك</option><option value="snapchat|paid_social" data-en="Snapchat">سناب شات</option></select></label>
@@ -54,5 +60,5 @@
 </main>
 <footer><div class="wrap"><p id="foot"></p><p><a data-own href="https://homam-alkrad.github.io" data-en="Built by Homam Alkrad">تصميم وبرمجة همام الكراد</a><button type="button" id="wipe" data-en="Delete my visits from this browser">حذف زياراتي من هذا المتصفح</button></p></div></footer>
 <div id="tip" class="tip" role="tooltip" hidden></div>
-<script src="config.js?v=2"></script><script src="services.js?v=2"></script><script src="lang.js?v=2"></script><script src="dashboard.js?v=2"></script>
+<script src="config.js?v=3"></script><script src="services.js?v=3"></script><script src="lang.js?v=3"></script><script src="dashboard.js?v=3"></script>
 </body></html>

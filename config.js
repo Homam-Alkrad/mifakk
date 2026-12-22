@@ -5,8 +5,11 @@ window.MF_CONFIG = {
   gtm: '',        // GTM-XXXXXXX  (إذا وُجد، تُدار كل الوسوم من Tag Manager)
   ga4: '',        // G-XXXXXXXXXX (بدون Tag Manager)
   ads: '',        // AW-XXXXXXXXX (بدون Tag Manager)
+  meta: '',       // Meta Pixel: فيسبوك وإنستغرام
+  tiktok: '',     // TikTok Pixel
+  snap: '',       // Snap Pixel
   adsLabels: { generate_lead: '', whatsapp_click: '', call_click: '' }, // Conversion labels
-  endpoint: '',   // رابط يستقبل كل طلب بصيغة JSON (مثل Google Sheet أو خادمك)
+  server: '',     // رابط خادم التتبع (server/server.mjs) لجمع بيانات كل الزوار. يُضبط تلقائيًا عند تشغيل الموقع منه.
   currency: 'JOD',
   demo: true      // يعرض لوحة "ما الذي يُسجَّل الآن" للزائر. أوقفها في الموقع الحقيقي.
 };
